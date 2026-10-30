@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+main {
+    margin-top: 30px;
+}
+
+nav a {
+    margin-right: 15px;
+}
+
+nav span {
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+nav {
+    margin-top: 15px;
+    padding: 10px;
+}
+
+main {
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+div {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+input,
+textarea,
+select {
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    padding: 15px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+header p {
+    margin-top: 0;
+}

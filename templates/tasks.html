@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}
+Trip Tasks
+{% endblock %}
+
+{% block content %}
+
+<h2>Tasks for {{ trip.name }}</h2>
+
+<p>Destination: {{ trip.destination }}</p>
+<p>Date: {{ trip.date }}</p>
+
+<hr>
+
+<h3>Your Assigned Tasks</h3>
+
+{% if tasks %}
+
+    {% for task in tasks %}
+
+        <div>
+
+            {% if not task.completed and task.days_until_due <= 5 %}
+
+                <h3 style="color: red;">{{ task.name }}</h3>
+
+            {% else %}
+
+                <h3>{{ task.name }}</h3>
+
+            {% endif %}
+
+            <p>{{ task.description }}</p>
+
+            <p>Due Date: {{ task.due_date }}</p>
+
+            {% if task.days_until_due > 1 %}
+
+                <p>{{ task.days_until_due }} days until due</p>
+
+            {% elif task.days_until_due == 1 %}
+
+                <p>Due tomorrow</p>
+
+            {% elif task.days_until_due == 0 %}
+
+                <p>Due today</p>
+
+            {% else %}
+
+                <p>{{ task.days_until_due|abs }} days overdue</p>
+
+            {% endif %}
+
+            {% if not task.completed and task.days_until_due < 0 %}
+
+                <p>
+                    <strong>This task is overdue!</strong>
+                </p>
+
+            {% elif not task.completed and task.days_until_due <= 5 %}
+
+                <p>
+                    <strong>Reminder: This task is due soon!</strong>
+                </p>
+
+            {% endif %}
+
+            <p>Assigned To: {{ task.user.username }}</p>
+
+            <p>
+                Status:
+                {% if task.completed %}
+                    <strong style="color: green;">Complete ✓</strong>
+                {% else %}
+                    <strong>Not Complete</strong>
+                {% endif %}
+            </p>
+
+            {% if not task.completed %}
+
+                <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}">
+                    <button type="submit">Mark Complete</button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No tasks have been created for this trip yet.</p>
+
+{% endif %}
+
+<br>
+
+<a href="{{ url_for('trips') }}">
+    Back to My Trips
+</a>
+
+<br><br>
+
+<a href="{{ url_for('home') }}">
+    Back to Home
+</a>
+
+{% endblock %}
