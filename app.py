@@ -399,7 +399,31 @@ def users():
 
     return user_list
 
+@app.route("/database-check")
+def database_check():
+    from sqlalchemy import text
 
+    try:
+        result = db.session.execute(
+            text("""
+                SELECT
+                    current_database(),
+                    current_schema(),
+                    to_regclass('public."user"')
+            """)
+        ).fetchone()
+
+        return {
+            "database": result[0],
+            "schema": result[1],
+            "user_table": str(result[2])
+        }
+
+    except Exception as e:
+        db.session.rollback()
+        app.logger.exception("Database diagnostic failed")
+        return {"error": "Database diagnostic failed"}, 500
+    
 with app.app_context():
     db.create_all()
 
