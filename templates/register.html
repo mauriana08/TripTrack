@@ -1,47 +1,86 @@
 {% extends "base.html" %}
 
 {% block title %}
-Register
+Register | TripTrack
 {% endblock %}
 
 {% block content %}
 
-{% if error %}
-    <p style="color: red;">{{ error }}</p>
-{% endif %}
+<section class="auth-section">
 
-<h2>Create an Account</h2>
+    <div class="auth-card">
 
-<form method="POST">
+        <div class="auth-icon">✦</div>
 
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" required>
+        <h1>Create Your Account</h1>
 
-    <br><br>
+        <p class="auth-description">
+            Join TripTrack and start organizing your next adventure.
+        </p>
 
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" required>
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
 
-    <br><br>
+        <form method="POST">
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" required>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    required
+                >
+            </div>
 
-    <br><br>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
 
-    <label for="confirm_password">Confirm Password:</label>
-    <input type="password" id="confirm_password" name="confirm_password" required>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+            </div>
 
-    <br><br>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Enter your password again"
+                    required
+                >
+            </div>
 
-    <button type="submit">Create Account</button>
+            <button type="submit" class="auth-button">
+                Create Account
+            </button>
 
-</form>
+        </form>
 
-<br>
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in here</a>.
+        </p>
 
-<a href="{{ url_for('login') }}">
-    Already have an account? Log in
-</a>
+    </div>
+
+</section>
 
 {% endblock %}

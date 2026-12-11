@@ -1,68 +1,110 @@
 {% extends "base.html" %}
 
 {% block title %}
-Trip Members
+Trip Members | TripTrack
 {% endblock %}
 
 {% block content %}
 
-<h2>Trip Members</h2>
+<section class="dashboard-heading">
+    <div>
+        <span class="hero-label">TRIP MANAGEMENT</span>
+        <h1>Trip Members</h1>
+        <p>Manage who's joining your adventure.</p>
+    </div>
+</section>
 
-<h3>{{ trip.name }}</h3>
+<section class="member-trip-card">
 
-<p>Destination: {{ trip.destination }}</p>
-<p>Date: {{ trip.date }}</p>
+    <span class="hero-label">YOUR TRIP</span>
 
-<hr>
+    <h2>{{ trip.name }}</h2>
 
-<h3>Current Members</h3>
+    <p><strong>Destination:</strong> {{ trip.destination }}</p>
+    <p><strong>Trip Date:</strong> {{ trip.date }}</p>
 
-{% if trip.members %}
+</section>
 
-    {% for member in trip.members %}
-        <p>{{ member.username }}</p>
-    {% endfor %}
+<section class="member-section">
 
-{% else %}
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="hero-label">YOUR TRAVEL GROUP</span>
+            <h2>Current Members</h2>
+        </div>
 
-    <p>No members have been added yet.</p>
+        <span class="member-count">
+            {{ trip.members|length }} Members
+        </span>
+    </div>
 
-{% endif %}
+    <div class="member-list-card">
 
-<hr>
+        {% if trip.members %}
 
-<h3>Add a Member</h3>
+            {% for member in trip.members %}
 
-<form method="POST">
+                <div class="member-row">
+                    <div class="member-avatar">
+                        {{ member.username[0]|upper }}
+                    </div>
 
-    <label for="user_id">Choose a user:</label>
+                    <div class="member-details">
+                        <h3>{{ member.username }}</h3>
+                        <p>Trip Member</p>
+                    </div>
+                </div>
 
-    <select id="user_id" name="user_id">
+            {% endfor %}
 
-        {% for user in users %}
-            <option value="{{ user.id }}">
-                {{ user.username }}
-            </option>
-        {% endfor %}
+        {% else %}
 
-    </select>
+            <div class="empty-members">
+                <span class="empty-trips-icon">✦</span>
+                <h3>No members yet</h3>
+                <p>Add people to start organizing your trip together.</p>
+            </div>
 
-    <br><br>
+        {% endif %}
 
-    <button type="submit">Add Member</button>
+    </div>
 
-</form>
+</section>
 
-<br>
+<section class="add-member-card">
 
-<a href="{{ url_for('trips') }}">
-    Back to My Trips
-</a>
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="hero-label">GROW YOUR GROUP</span>
+            <h2>Add a Member</h2>
+            <p>Choose a user to invite to this trip.</p>
+        </div>
+    </div>
 
-<br><br>
+    <form method="POST" class="member-form">
 
-<a href="{{ url_for('home') }}">
-    Back to Home
-</a>
+        <div class="form-group">
+            <label for="user_id">Choose a User</label>
+
+            <select id="user_id" name="user_id" required>
+
+                {% for user in users %}
+                    <option value="{{ user.id }}">
+                        {{ user.username }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit">+ Add Member</button>
+
+    </form>
+
+</section>
+
+<div class="dashboard-back-link">
+    <a href="{{ url_for('trips') }}">← Back to My Trips</a>
+</div>
 
 {% endblock %}

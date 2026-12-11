@@ -1,58 +1,80 @@
 {% extends "base.html" %}
 
 {% block title %}
-Add Task
+Add Task | TripTrack
 {% endblock %}
 
 {% block content %}
 
-<h2>Add Task</h2>
+<section class="auth-section">
 
-<form method="POST">
+    <div class="auth-card">
 
-    <label for="name">Task Name:</label>
-    <input type="text" id="name" name="name" required>
+        <div class="auth-icon">✓</div>
 
-    <br><br>
+        <h1>Create a Task</h1>
 
-    <label for="description">Description:</label>
-    <textarea id="description" name="description" required></textarea>
+        <p class="auth-description">
+            Add a responsibility to help keep your trip organized.
+        </p>
 
-    <br><br>
+        <form method="POST">
 
-    <label for="user_id">Assign To:</label>
+            <div class="form-group">
+                <label for="name">Task Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Example: Book hotel"
+                    required
+                >
+            </div>
 
-    <select id="user_id" name="user_id">
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe what needs to get done..."
+                    required
+                ></textarea>
+            </div>
 
-        {% for member in trip.members %}
-            <option value="{{ member.id }}">
-                {{ member.username }}
-            </option>
-        {% endfor %}
+            <div class="form-group">
+                <label for="user_id">Assign To</label>
 
-    </select>
+                <select id="user_id" name="user_id" required>
+                    {% for member in trip.members %}
+                        <option value="{{ member.id }}">
+                            {{ member.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
 
-    <br><br>
+            <div class="form-group">
+                <label for="due_date">Due Date</label>
+                <input
+                    type="date"
+                    id="due_date"
+                    name="due_date"
+                    required
+                >
+            </div>
 
-    <label for="due_date">Due Date:</label>
-    <input type="date" id="due_date" name="due_date" required>
+            <button type="submit" class="auth-button">
+                + Add Task
+            </button>
 
-    <br><br>
+        </form>
 
-    <button type="submit">Add Task</button>
+        <p class="auth-footer">
+            <a href="{{ url_for('trips') }}">← Back to My Trips</a>
+        </p>
 
-</form>
+    </div>
 
-<br>
-
-<a href="{{ url_for('trips') }}">
-    Back to My Trips
-</a>
-
-<br><br>
-
-<a href="{{ url_for('home') }}">
-    Back to Home
-</a>
+</section>
 
 {% endblock %}

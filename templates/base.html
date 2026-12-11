@@ -1,40 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}TripTrack{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <header>
-        <h1>TripTrack</h1>
-        <p>Plan together. Stay accountable.</p>
+    <header class="site-header">
+        <div class="header-container">
 
-        <nav>
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('about') }}">About</a>
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-icon">✦</span>
+                <span>TripTrack</span>
+            </a>
 
-            {% if session.get("user_id") %}
+            <nav class="main-nav">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
 
-                <span>Welcome, {{ session.get("username") }}!</span>
-                <a href="{{ url_for('trips') }}">My Trips</a>
-                <a href="{{ url_for('logout') }}">Logout</a>
+                {% if session.get("user_id") %}
 
-            {% else %}
+                    <a href="{{ url_for('trips') }}">My Trips</a>
+                    <span class="welcome-message">
+                        Welcome, {{ session.get("username") }}!
+                    </span>
+                    <a class="nav-button" href="{{ url_for('logout') }}">Logout</a>
 
-                <a href="{{ url_for('login') }}">Login</a>
-                <a href="{{ url_for('register') }}">Register</a>
+                {% else %}
 
-            {% endif %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a class="nav-button" href="{{ url_for('register') }}">Get Started</a>
 
-        </nav>
+                {% endif %}
+            </nav>
+
+        </div>
     </header>
 
-    <main>
+    <main class="page-container">
         {% block content %}
         {% endblock %}
     </main>
+
+    <footer class="site-footer">
+        <p>TripTrack · Plan together. Stay accountable.</p>
+    </footer>
 
 </body>
 </html>

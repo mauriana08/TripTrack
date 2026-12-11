@@ -1,10 +1,73 @@
 {% extends "base.html" %}
 
 {% block title %}
-Home
+Home | TripTrack
 {% endblock %}
 
 {% block content %}
-<h2>Welcome to TripTrack!</h2>
-<p>Your trip planning starts here.</p>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-label">TRAVEL PLANNING MADE SIMPLE</span>
+
+        <h1>Every trip starts with a plan.</h1>
+
+        <p class="hero-description">
+            Bring your travel plans together, stay on top of your tasks,
+            and make every trip easier to organize.
+        </p>
+
+        {% if session.get("user_id") %}
+            <a class="hero-button" href="{{ url_for('trips') }}">
+                View My Trips
+            </a>
+        {% else %}
+            <a class="hero-button" href="{{ url_for('register') }}">
+                Get Started
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="hero-decoration">
+        <div class="travel-icon">✈</div>
+        <p>Plan together.</p>
+        <p>Travel better.</p>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="section-heading">
+        <span class="hero-label">WHY TRIPTRACK?</span>
+        <h2>Stay organized from start to finish.</h2>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <span class="feature-icon">✦</span>
+            <h3>Organize Your Trips</h3>
+            <p>
+                Keep your trip details together in one convenient place.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">✓</span>
+            <h3>Share Responsibilities</h3>
+            <p>
+                Keep everyone accountable with tasks assigned to trip members.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">◷</span>
+            <h3>Stay on Schedule</h3>
+            <p>
+                Keep track of upcoming tasks and important due dates.
+            </p>
+        </div>
+
+    </div>
+</section>
+
 {% endblock %}

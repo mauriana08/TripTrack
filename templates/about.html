@@ -1,10 +1,79 @@
 {% extends "base.html" %}
 
 {% block title %}
-About
+About | TripTrack
 {% endblock %}
 
 {% block content %}
-<h2>About TripTrack</h2>
-<p>TripTrack helps groups stay organized and accountable while planning trips.</p>
+
+<section class="about-hero">
+    <span class="hero-label">GET TO KNOW US</span>
+
+    <h1>About TripTrack</h1>
+
+    <p>
+        Making travel planning easier, more organized, and more
+        collaborative.
+    </p>
+</section>
+
+<section class="about-content">
+
+    <div class="about-card">
+        <span class="feature-icon">✦</span>
+
+        <h2>Our Purpose</h2>
+
+        <p>
+            TripTrack helps groups stay organized and accountable
+            while planning trips. It provides one place for travelers
+            to manage trip details, share responsibilities, and keep
+            track of important tasks.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <span class="feature-icon">✓</span>
+
+        <h2>How It Works</h2>
+
+        <p>
+            Users can create trips, add members, assign tasks, and
+            track task completion. Reminders help members stay aware
+            of upcoming deadlines and responsibilities.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <span class="feature-icon">♡</span>
+
+        <h2>Our Goal</h2>
+
+        <p>
+            Our goal is to reduce the stress of disorganized trip
+            planning by encouraging communication, shared
+            accountability, and better preparation.
+        </p>
+    </div>
+
+</section>
+
+<section class="about-closing">
+    <h2>Plan together. Stay accountable.</h2>
+
+    <p>
+        A better-organized trip starts with a better plan.
+    </p>
+
+    {% if session.get("user_id") %}
+        <a class="hero-button" href="{{ url_for('trips') }}">
+            View My Trips
+        </a>
+    {% else %}
+        <a class="hero-button" href="{{ url_for('register') }}">
+            Get Started
+        </a>
+    {% endif %}
+</section>
+
 {% endblock %}

@@ -1,44 +1,70 @@
 {% extends "base.html" %}
 
 {% block title %}
-Edit Trip
+Edit Trip | TripTrack
 {% endblock %}
 
 {% block content %}
 
-<h2>Edit Trip</h2>
+<section class="auth-section">
 
-<form method="POST">
+    <div class="auth-card">
 
-    <label for="name">Trip Name:</label>
-    <input type="text" id="name" name="name" value="{{ trip.name }}" required>
+        <div class="auth-icon">✎</div>
 
-    <br><br>
+        <h1>Edit Your Trip</h1>
 
-    <label for="destination">Destination:</label>
-    <input type="text" id="destination" name="destination" value="{{ trip.destination }}" required>
+        <p class="auth-description">
+            Update your trip details below.
+        </p>
 
-    <br><br>
+        <form method="POST">
 
-    <label for="date">Trip Date:</label>
-    <input type="date" id="date" name="date" value="{{ trip.date }}" required>
+            <div class="form-group">
+                <label for="name">Trip Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ trip.name }}"
+                    required
+                >
+            </div>
 
-    <br><br>
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    value="{{ trip.destination }}"
+                    required
+                >
+            </div>
 
-    <button type="submit">Save Changes</button>
+            <div class="form-group">
+                <label for="date">Trip Date</label>
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ trip.date }}"
+                    required
+                >
+            </div>
 
-</form>
+            <button type="submit" class="auth-button">
+                Save Changes
+            </button>
 
-<br>
+        </form>
 
-<a href="{{ url_for('trips') }}">
-    Back to My Trips
-</a>
+        <p class="auth-footer">
+            <a href="{{ url_for('trips') }}">← Back to My Trips</a>
+        </p>
 
-<br><br>
+    </div>
 
-<a href="{{ url_for('home') }}">
-    Back to Home
-</a>
+</section>
 
 {% endblock %}
